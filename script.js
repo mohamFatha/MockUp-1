@@ -67,8 +67,10 @@ function update(msgArray) {
 //   console.error("Erreur lors de la récupération des messages :", error);
 // });
 
+const serviceUrl = 'https://messageboard-0tfz.onrender.com'
+
 function fetchMessages() {
-    fetch('https://d8a21f0e-df96-4daf-817e-176cc9c4a543-00-3a6141x2sapiu.worf.replit.dev/msg/getAll')
+    fetch(`${serviceUrl}/msg/getAll`)
         .then(response => response.json())
         .then(data => {
             update(data);
@@ -82,7 +84,7 @@ function postMessage(pseudo, msg) {
     const encodedPseudo = encodeURIComponent(pseudo);
     const encodedMsg = encodeURIComponent(msg);
 
-    fetch(`https://d8a21f0e-df96-4daf-817e-176cc9c4a543-00-3a6141x2sapiu.worf.replit.dev/msg/post/${encodedPseudo}/${encodedMsg}`)
+    fetch(`${serviceUrl}/msg/post/${encodedPseudo}/${encodedMsg}`)
         .then(response => response.json())
         .then(data => {
             if (data.code === 1) {
